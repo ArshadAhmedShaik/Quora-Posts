@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        a {
+            text-decoration: none;
+        }
+
+        a:focus,
+        a:active,
+        button:focus,
+        button:active {
+            outline: none;
+            box-shadow: none;
+        }
+
+        button {
+            background-color: #b92b27;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .view-btn {
+            background-color: transparent;
+            color: #b92b27;
+            border: 1px solid #b92b27;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 0.6rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .view-btn:hover {
+            background-color: #b92b27;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #b92b27;
+            color: white;
+            border: none;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            margin-top: 0.6rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .edit-btn:hover {
+            background-color: #a3211f;
+        }
+
+        .delete-btn {
+            background-color: transparent;
+            color: #b92b27;
+            border: 1px solid #b92b27;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            margin-top: 0.6rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .delete-btn:hover {
+            background-color: #b92b27;
+            color: white;
+        }
+
+        .newpost {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        button:hover {
+            background-color: #a3211f;
+        }
+    </style>
+</head>
+
+<body>
+    <h1><span>Quora</span> Posts</h1>
+    <div class="posts-container">
+        <% for (let post of posts) { %>
+            <div class="post">
+                <h3>@<%= post.username %></h3>
+                <h4><%= post.content %></h4>
+                <div class="buttons">
+                    <a href="/posts/<%= post.id %>">
+                        <button class="view-btn">View</button>
+                    </a>
+                    <a href="/posts/<%= post.id %>/edit">
+                        <button class="edit-btn">Edit</button>
+                    </a>
+                    <form action="/posts/<%= post.id %>?_method=DELETE" method="POST" style="display:inline;">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        <% } %>
+    </div>
+    <div class="newpost">
+        <a href="/posts/new"><button>Create New Post</button></a>
+    </div>
+</body>
+</html>
